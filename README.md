@@ -1,21 +1,241 @@
-# Car Price Prediction
+# 🚗 Used Car Price Prediction Using Machine Learning
 
-A Streamlit app that estimates a car's price from its specifications. The project uses the car price assignment dataset and a linear regression model with standardized numeric features.
+## 📌 Project Overview
 
-## Run locally
+The objective of this project is to develop a machine learning model capable of predicting the market price of a used car based on its features.
 
-```powershell
-cd rsquare_adjusted
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+The project implements a complete machine learning workflow, starting from data cleaning and preprocessing to feature selection, model training, evaluation, and deployment through an interactive Streamlit web application.
+
+A Linear Regression algorithm is used as the primary predictive model. Different feature selection techniques are explored to identify the most relevant predictors and evaluate their impact on model performance.
+
+The final application allows users to enter the specifications of a used car and receive an estimated selling price.
+
+## 🎯 Project Objectives
+
+- Develop a machine learning model to estimate used car prices.
+- Clean and preprocess the dataset to improve data quality.
+- Analyze and select the most relevant features from the original 26 features.
+- Implement and compare multiple feature selection techniques.
+- Train the Linear Regression model using 5-fold cross-validation.
+- Evaluate model performance using R² and Adjusted R².
+- Develop an interactive Streamlit application for real-time price prediction.
+
+## 🛠️ Technologies and Libraries
+
+The project uses the following technologies:
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical computations |
+| Matplotlib | Data visualization |
+| Seaborn | Exploratory data analysis |
+| Scikit-learn | Machine learning and feature selection |
+| Jupyter Notebook | Experimentation and analysis |
+| Streamlit | Interactive web application |
+| Joblib / Pickle | Model serialization, if used |
+
+## 📂 Project Workflow
+
+The project follows these major stages:
+
+### 1. Data Cleaning and Preprocessing
+
+The initial dataset contains 26 independent features used to predict the price of a used car.
+
+Different data cleaning and preprocessing techniques are applied to prepare the dataset for machine learning.
+
+This stage includes the data quality checks, cleaning procedures, and transformations implemented in the project.
+
+### 2. Feature Selection
+
+Multiple feature selection techniques are implemented and evaluated to identify the most relevant variables influencing used car prices.
+
+The following methods are explored:
+
+**Recursive Feature Elimination (RFE)**
+
+RFE recursively removes less important features based on the estimator's coefficients or importance scores until the desired number of features remains.
+
+**Recursive Feature Elimination with Cross-Validation (RFECV)**
+
+RFECV extends RFE by using cross-validation to determine an appropriate number of features.
+
+**SelectKBest**
+
+SelectKBest selects the K most statistically relevant features based on a specified scoring function.
+
+**Lasso Regression (L1 Regularization)**
+
+Lasso applies L1 regularization, which can shrink less useful feature coefficients to zero, thereby performing feature selection.
+
+**Ridge Regression (L2 Regularization)**
+
+Ridge applies L2 regularization to reduce the magnitude of coefficients and help control multicollinearity. Unlike Lasso, Ridge generally does not eliminate features by setting their coefficients exactly to zero.
+
+### 3. Model Training
+
+Linear Regression is used as the primary prediction algorithm.
+
+The model is trained using different feature subsets obtained through the feature selection techniques.
+
+5-fold cross-validation is used to evaluate model performance across multiple data splits.
+
+### 4. Model Evaluation
+
+Model performance is compared using the following evaluation metrics:
+
+**R-squared (R²)**
+
+Measures the proportion of variance in the target variable explained by the model.
+
+**Adjusted R-squared**
+
+Adjusted R² accounts for the number of predictors included in the model and penalizes the addition of unnecessary features.
+
+The comparison of these metrics helps assess the effectiveness of different feature selection approaches.
+
+### 5. Model Comparison
+
+The performance of the different feature selection techniques is compared to identify which approach provides the most suitable balance between predictive performance and model complexity.
+
+The results are documented in the model comparison section of the project.
+
+### 6. Streamlit Application
+
+An interactive Streamlit frontend is developed to allow users to predict the price of a used car.
+
+Users can enter the relevant specifications of a vehicle, submit the information, and obtain an estimated price generated by the trained machine learning model.
+
+## 📊 Model Evaluation and Comparison
+
+The project evaluates the following feature selection approaches:
+
+| Feature Selection Technique   | Evaluation            |
+|           ---                 |       ---             |
+| RFE                           | R² and Adjusted R²    |
+| RFECV                         | R² and Adjusted R²    |
+| SelectKBest                   | R² and Adjusted R²    |
+| Lasso                         | R² and Adjusted R²    |
+| Ridge                         | R² and Adjusted R²    |
+
+
+*Actual evaluation scores and the selected final model will be added after finalizing the experiments.*
+
+## 🖥️ Streamlit Application
+
+The project includes an interactive web application that allows users to enter vehicle details and obtain a predicted used car price.
+
+### Application Features
+
+- User-friendly interface.
+- Input fields for vehicle specifications.
+- Prediction using the trained machine learning model.
+- Instant display of the estimated car price.
+
+### Application Preview
+
+Add screenshots of your Streamlit application in the `reports/figures/` folder and display them here.
+
+Example:
+
+`![Application Screenshot](reports/figures/streamlit_app.png)`
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/TechSavySal/Used-Car-Price-Prediction-With-Different-Feature-Selection-Techniques-.git
 ```
 
-The CSV file must remain beside `app.py`.
+### 2. Navigate to the Project Directory
 
-## Files
+```bash
+cd Used-Car-Price-Prediction-With-Different-Feature-Selection-Techniques-
 
-- `app.py` — Streamlit prediction interface
-- `comparison.py` — compares feature selection and regression approaches
-- `simple_train_rsquared.py` — simpler model training and R-squared example
-- `CarPrice_Assignment.csv` — model dataset
-- `requirements.txt` — Python dependencies
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Mac/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the Streamlit Application
+
+```bash
+streamlit run app/app.py
+```
+
+The application will open in your default web browser.
+
+## 📁 Repository Structure
+
+```text
+used-car-price-prediction/
+│
+├── app/                  # Streamlit frontend
+├── data/                 # Dataset and processed data
+├── notebooks/            # Jupyter notebooks and experiments
+├── src/                  # Python source code
+├── models/               # Saved trained models
+├── reports/              # Evaluation results and visualizations
+├── tests/                # Unit tests
+├── requirements.txt      # Project dependencies
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+## 🔮 Future Improvements
+
+Potential future enhancements include:
+
+- Experimenting with additional regression algorithms such as Random Forest, Gradient Boosting, and XGBoost.
+- Hyperparameter optimization.
+- Incorporating additional vehicle specifications and market-related information.
+- Evaluating the model using MAE, MSE, and RMSE.
+- Adding prediction confidence intervals or uncertainty estimates.
+- Deploying the Streamlit application to a cloud platform.
+- Monitoring model performance as used car market prices change.
+
+## 👨‍💻 Author
+
+**YOUR NAME**
+
+GitHub: https://github.com/TechSavySal
+
+
+## 📄 License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+## ⭐ Acknowledgements
+
+This project was developed as an exploration of machine learning regression techniques, feature selection methodologies, model evaluation, and interactive application development.
+
+If you find this project useful, feel free to give the repository a star!
